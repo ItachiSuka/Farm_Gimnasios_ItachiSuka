@@ -1,0 +1,502 @@
+:root {
+  --bg: #07111a;
+  --card: #0c1d2c;
+  --border: #16364d;
+  --accent: #00e5ff;
+  --text: #e6f4f8;
+  --muted: #84a5b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--text);
+  min-height: 100vh;
+  transition: background-color 0.25s ease;
+}
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 24px; border-bottom: 1px solid var(--border); background: rgba(7, 17, 26, 0.9);
+  position: sticky; top: 0; z-index: 10;
+}
+
+.brand { font-weight: 800; color: var(--accent); cursor: pointer; letter-spacing: 1px; }
+.tag { background: var(--accent); color: #000; padding: 2px 6px; border-radius: 4px; font-size: 11px; margin-left: 6px; }
+
+.temas { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; }
+.cyan { background: #00e5ff; } .orange { background: #ff8800; } .purple { background: #b366ff; } .green { background: #00e676; }
+
+.container { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+.titulo { color: var(--accent); font-size: 26px; margin-bottom: 18px; letter-spacing: 1px; }
+.subtitulo { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+
+.grid-equipos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card-equipo {
+  background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 20px; cursor: pointer; transition: 0.2s;
+}
+.card-equipo:hover { transform: translateY(-3px); border-color: var(--accent); }
+.card-badge { display: inline-block; background: var(--accent); color: #000; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; margin-bottom: 10px; }
+.card-equipo h2 { margin-bottom: 6px; font-size: 20px; }
+.card-equipo p { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+.mini-sprites { display: flex; gap: 6px; align-items: center; height: 48px; margin-bottom: 12px; }
+.mini-sprites img { max-height: 44px; }
+.btn-abrir { color: var(--accent); font-weight: 700; font-size: 13px; }
+
+.panel-equipo {
+  background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 22px; margin-bottom: 24px;
+}
+.panel-equipo h1 {
+  color: var(--accent);
+  margin: 4px 0 16px;
+  font-size: 40px;
+  font-style: italic;
+  text-transform: uppercase;
+  text-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+}
+
+.roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.poke-box {
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: center;
+  width: 76px;
+}
+
+.circle {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  margin: 0 auto 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #061018;
+  transition: transform 0.2s;
+  overflow: hidden;
+}
+
+.poke-box:hover .circle {
+  transform: scale(1.08);
+}
+
+.circle img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.poke-box strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+}
+.poke-box small { display: block; color: #ffd54f; font-size: 11px; margin-top: 2px; }
+.nat { display: inline-block; font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+.btn-primary {
+  background: var(--accent); color: #000; border: none; padding: 12px 22px;
+  font-weight: 800; border-radius: 6px; cursor: pointer; font-size: 14px;
+}
+.btn-back { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 14px; margin-bottom: 14px; }
+.btn-back:hover { color: var(--accent); }
+
+.sec-title { color: var(--accent); font-size: 14px; margin-bottom: 12px; letter-spacing: 1px; }
+.lista-regiones { display: flex; flex-direction: column; gap: 10px; }
+.row-card {
+  background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 8px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+}
+.row-card:hover { border-color: var(--accent); }
+.row-card strong { display: block; font-size: 16px; }
+.row-card span { color: var(--muted); font-size: 13px; }
+.arrow { color: var(--accent); font-size: 22px; font-weight: bold; }
+
+.gym-left { display: flex; align-items: center; gap: 14px; }
+.num {
+  width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #000000;
+  font-weight: 900; display: flex; align-items: center; justify-content: center;
+}
+.num.big { width: 46px; height: 46px; font-size: 20px; }
+.tipo { border: 1px solid var(--accent); color: var(--accent); font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
+.lead-sprites { display: flex; align-items: center; gap: 10px; }
+.lead-sprites img { max-height: 40px; }
+
+.nav-row { display: flex; justify-content: space-between; }
+.gym-header { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.gym-header h1 { color: var(--accent); font-size: 48px; }
+
+.lead-box {
+  background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 8px; padding: 14px 18px; display: flex; align-items: center; gap: 18px; margin-bottom: 16px;
+}
+.lead-pair { display: flex; gap: 16px; }
+.mini-lead { text-align: center; }
+.mini-lead img { height: 48px; display: block; margin: 0 auto; }
+.mini-lead span { font-size: 20px; font-weight: 800; text-transform: capitalize; letter-spacing: 0.3px;}
+
+.alerta {
+  background: rgba(255, 193, 7, 0.12); border: 1px solid #ffc107; color: #ffe082;
+  padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 13px;
+}
+
+.var-card { margin-bottom: 16px; }
+.var-title {
+  font-size: 21px; letter-spacing: 0.5px; background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  padding: 10px 14px; font-weight: 800; color: var(--accent); border-radius: 6px; margin-bottom: 8px;
+}
+.paso {
+  background: var(--paso-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+.paso-num {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #000;
+  font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.paso small { color: var(--accent); font-weight: 800; font-size: 13px; }
+.paso p { font-size: 22px; font-weight: 800; margin-top: 2px; }
+.nota-amarilla { color: #ffd54f; font-size: 12px; padding: 4px 8px; }
+.footer-nav { margin-top: 24px; text-align: right; }
+.circle img,
+.mini-sprites img,
+.lead-sprites img,
+.mini-lead img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.titulo,
+.panel-equipo h1,
+.gym-header h1,
+.brand {
+  font-family: 'Exo 2', sans-serif;
+  letter-spacing: 0.5px;
+}
+.mov-poke {
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+.lista-regiones .row-card {
+  padding: 18px 22px;
+  gap: 16px;
+  border-radius: 10px;
+}
+
+.lista-regiones strong {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.lista-regiones .tipo,
+.gym-header .tipo {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 5px;
+  border: 1px solid currentColor;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+.lista-regiones .lead-sprites img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.num,
+.num.big,
+.paso-num {
+  color: #05080d !important;
+  font-weight: 900 !important;
+}
+/* Agrandar aún más las tarjetas y textos de la lista de gimnasios */
+.lista-regiones .row-card {
+  padding: 24px 26px;
+  gap: 20px;
+}
+
+.lista-regiones strong {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.lista-regiones .tipo {
+  font-size: 14px;
+  padding: 4px 11px;
+  margin-left: 10px;
+}
+
+.lista-regiones .lead-sprites img {
+  width: 64px;
+  height: 64px;
+}
+
+/* Círculo y número interior en negro sólido y bien marcado */
+.lista-regiones .num {
+  width: 48px;
+  height: 48px;
+  font-size: 22px;
+  color: #000000 !important;
+  font-weight: 900 !important;
+  text-shadow: none !important;
+}
+/* === ACABADO CYBERPUNK / NEÓN === */
+:root {
+  --glow: rgba(0, 229, 255, 0.45);
+}
+
+/* Títulos con inclinación gamer y resplandor neón */
+.titulo,
+.panel-equipo h1,
+.gym-header h1,
+.var-title,
+.brand {
+  font-style: italic;
+  text-transform: uppercase;
+  text-shadow: 0 0 16px var(--glow);
+}
+
+/* Círculos con brillo neón */
+.num,
+.num.big,
+.paso-num {
+  box-shadow: 0 0 16px var(--glow);
+}
+
+/* Tarjetas con degradado sutil y corte diagonal en esquina */
+.lead-box,
+.var-title,
+.paso,
+.row-card,
+.panel-equipo,
+.card-equipo {
+  background: linear-gradient(135deg, var(--card) 0%, var(--paso-bg) 100%) !important;
+  border-radius: 2px !important;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.35);
+}
+
+/* Botón Siguiente Gimnasio estilo placa neón */
+.footer-nav button,
+.btn-next {
+  font-family: 'Exo 2', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  border-radius: 2px !important;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  box-shadow: 0 0 18px var(--glow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.footer-nav button:hover,
+.btn-next:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 26px var(--accent);
+}
+/* Agrandar un poco la etiqueta del tipo al lado del nombre del gimnasio */
+.gym-header .tipo {
+  font-size: 16px;
+  padding: 6px 14px;
+  border-width: 1.5px;
+  border-radius: 4px;
+  margin-left: 12px;
+  letter-spacing: 1px;
+  vertical-align: middle;
+}
+/* Agrandar la caja y el texto del aviso (.alerta) */
+.alerta {
+  font-size: 18px !important;
+  font-weight: 700;
+  padding: 16px 20px !important;
+  line-height: 1.4;
+  border-radius: 6px;
+}
+:root {
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --sombra-tarjeta: rgba(0, 0, 0, 0.38);
+}
+
+body {
+  color: var(--text);
+}
+
+.subtitulo,
+.panel-equipo p,
+.card-equipo p,
+.btn-back {
+  color: var(--muted);
+}
+
+.lead-box,
+.var-title,
+.paso,
+.row-card,
+.panel-equipo,
+.card-equipo {
+  box-shadow: inset 0 0 22px var(--sombra-tarjeta);
+}
+/* === ESTILO YIN Y YANG (ALTO CONTRASTE BLANCO Y NEGRO) === */
+body.tema-yinyang .lead-box,
+body.tema-yinyang .var-title,
+body.tema-yinyang .paso,
+body.tema-yinyang .row-card,
+body.tema-yinyang .panel-equipo,
+body.tema-yinyang .card-equipo {
+  color: #09090b;
+  border-color: #ffffff;
+}
+
+body.tema-yinyang .paso p,
+body.tema-yinyang .row-card strong,
+body.tema-yinyang .mini-lead span {
+  color: #09090b;
+}
+
+body.tema-yinyang .paso small,
+body.tema-yinyang .var-title {
+  color: #18181b;
+}
+
+body.tema-yinyang .num,
+body.tema-yinyang .num.big,
+body.tema-yinyang .paso-num {
+  background: #09090b;
+  color: #ffffff !important;
+  border: 2px solid #ffffff;
+}
+
+/* Mantener los colores propios de los movimientos [pokemon:MOVIMIENTO] legibles sobre blanco */
+body.tema-yinyang .mov-poke {
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.35);
+  filter: brightness(0.72) saturate(1.25);
+}
+/* === CORRECCIÓN DE CONTRASTE EN PANEL DE EQUIPO (YIN Y YANG) === */
+body.tema-yinyang .panel-equipo h1,
+body.tema-yinyang .panel-equipo h2,
+body.tema-yinyang .panel-equipo h3,
+body.tema-yinyang .panel-equipo .titulo {
+  color: #09090b !important;
+  text-shadow: none !important;
+}
+
+body.tema-yinyang .panel-equipo p,
+body.tema-yinyang .panel-equipo small,
+body.tema-yinyang .panel-equipo .subtitulo {
+  color: #27272a !important;
+}
+
+/* Botón principal dentro del panel blanco con contraste negro/blanco */
+body.tema-yinyang .panel-equipo button,
+body.tema-yinyang .panel-equipo .btn,
+body.tema-yinyang .panel-equipo a[class*="btn"] {
+  background: #09090b !important;
+  color: #ffffff !important;
+  border: 1px solid #09090b !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Mantener los nombres de los Pokémon de la fila con buen contraste sobre blanco */
+body.tema-yinyang .panel-equipo span {
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.2);
+}
+/* === SUAVIZADO Y CONTRASTE DE SPRITES EN YIN Y YANG === */
+body.tema-yinyang img {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+}
+
+body.tema-yinyang .lista-regiones .tipo,
+body.tema-yinyang .gym-header .tipo {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  font-weight: 900;
+}
+/* Forzar negro puro en los textos secundarios de la tarjeta de región en Yin y Yang */
+body.tema-yinyang .row-card span:not(.tipo):not(.num):not(.paso-num),
+body.tema-yinyang .row-card div,
+body.tema-yinyang .row-card p,
+body.tema-yinyang .row-card small {
+  color: #09090b !important;
+  font-weight: 700 !important;
+}
+
+/* Mantener el título principal (Hoenn) todavía más grueso y marcado */
+body.tema-yinyang .row-card strong {
+  color: #09090b !important;
+  font-weight: 900 !important;
+}
+.btn-prev {
+  font-family: 'Exo 2', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 12px 20px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-prev:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+body.tema-yinyang .btn-prev {
+  background: #18181b !important;
+  color: #f8fafc !important;
+  border-color: #ffffff !important;
+}
+
+body.tema-yinyang .btn-next {
+  background: #f8fafc !important;
+  color: #09090b !important;
+  border: 1px solid #09090b !important;
+}

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmeo PokéMMO — By ItachiSuka</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;0,900;1,800;1,900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="irInicio()">⚡ FARMEO POKÉMMO <span class="tag">ITACHISUKA</span></div>
+    <div class="temas-box" style="display:flex; align-items:center; gap:8px;">
+  <span>TEMA</span>
+  <button type="button" title="Violeta brillante" onclick="cambiarTema('#c05bff')" style="width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:#c05bff;cursor:pointer;"></button>
+  <button type="button" title="Cian" onclick="cambiarTema('#00e5ff')" style="width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:#00e5ff;cursor:pointer;"></button>
+  <button type="button" title="Verde Meloetta" onclick="cambiarTema('#2ee59d')" style="width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:#2ee59d;cursor:pointer;"></button>
+  <button type="button" title="Naranja" onclick="cambiarTema('#ff7b1c')" style="width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:#ff7b1c;cursor:pointer;"></button>
+  <button type="button" title="Modo claro" onclick="cambiarTema('claro')" style="width:18px;height:18px;border-radius:50%;border:2px solid #64748b;background:#f8fafc;cursor:pointer;"></button>
+<button
+  type="button"
+  title="Yin y Yang"
+  onclick="cambiarTema('yinyang')"
+  style="width:18px;height:18px;border-radius:50%;border:2px solid #ffffff;background:linear-gradient(90deg, #09090b 50%, #f8fafc 50%);cursor:pointer;box-shadow:0 0 8px rgba(255,255,255,0.4);"
+></button>
+</div>
+  </header>
+
+  <main id="app" class="container"></main>
+
+  <script src="datos.js"></script>
+  <script>
+    const app = document.getElementById("app");
+    let estado = { vista: "inicio", equipoIdx: 0, regionIdx: 0, gymIdx: 0 };
+
+    function cambiarTema(color) {
+  const root = document.documentElement.style;
+
+ if (color === "claro") {
+    document.body.classList.remove("tema-yinyang");
+    const acentoClaro = "#0284c7";
+    root.setProperty("--accent", acentoClaro);
+    root.setProperty("--glow", "rgba(2, 132, 199, 0.25)");
+    root.setProperty("--bg", "#f1f5f9");
+    root.setProperty("--card", "#ffffff");
+    root.setProperty("--border", "rgba(15, 23, 42, 0.16)");
+    root.setProperty("--grid", "rgba(15, 23, 42, 0.05)");
+    root.setProperty("--paso-bg", "rgba(255, 255, 255, 0.94)");
+    root.setProperty("--text", "#0f172a");
+    root.setProperty("--muted", "#475569");
+    root.setProperty("--sombra-tarjeta", "rgba(15, 23, 42, 0.08)");
+    return;
+  }
+
+  if (color === "yinyang") {
+    document.body.classList.add("tema-yinyang");
+    const acentoYY = "#e2e8f0";
+    root.setProperty("--accent", acentoYY);
+    root.setProperty("--glow", "rgba(226, 232, 240, 0.22)");
+    root.setProperty("--bg", "#09090b");
+    root.setProperty("--card", "#cbd5e1");
+    root.setProperty("--border", "rgba(226, 232, 240, 0.55)");
+    root.setProperty("--grid", "rgba(226, 232, 240, 0.06)");
+    root.setProperty("--paso-bg", "rgba(203, 213, 225, 0.94)");
+    root.setProperty("--text", "#f1f5f9");
+    root.setProperty("--muted", "#cbd5e1");
+    root.setProperty("--sombra-tarjeta", "rgba(0, 0, 0, 0.32)");
+    return;
+  }
+
+  document.body.classList.remove("tema-yinyang");
+  const hex = color.replace("#", "");
+  const r = parseInt(hex.substring(0, 2), 16);
+  const g = parseInt(hex.substring(2, 4), 16);
+  const b = parseInt(hex.substring(4, 6), 16);
+
+  root.setProperty("--accent", color);
+  root.setProperty("--glow", `rgba(${r}, ${g}, ${b}, 0.45)`);
+  root.setProperty("--bg", `rgb(${Math.round(r * 0.05)}, ${Math.round(g * 0.04)}, ${Math.round(b * 0.08)})`);
+  root.setProperty("--card", `rgb(${Math.round(r * 0.12)}, ${Math.round(g * 0.08)}, ${Math.round(b * 0.18)})`);
+  root.setProperty("--border", `rgba(${r}, ${g}, ${b}, 0.36)`);
+  root.setProperty("--grid", `rgba(${r}, ${g}, ${b}, 0.07)`);
+  root.setProperty("--paso-bg", `rgba(${Math.round(r * 0.10)}, ${Math.round(g * 0.07)}, ${Math.round(b * 0.15)}, 0.86)`);
+  root.setProperty("--text", "#f8fafc");
+  root.setProperty("--muted", "#94a3b8");
+  root.setProperty("--sombra-tarjeta", "rgba(0, 0, 0, 0.38)");
+}
+
+   function spriteUrl(nombre) {
+  return `https://play.pokemonshowdown.com/sprites/gen5ani/${nombre.toLowerCase()}.gif`;
+}
+function colorDePoke(nombre) {
+  const clave = nombre.toLowerCase();
+  if (typeof COLORES_POKE !== "undefined" && COLORES_POKE[clave]) {
+    return COLORES_POKE[clave];
+  }
+  const eq = EQUIPOS[estado.equipoIdx];
+  const encontrado = eq.pokemon.find(p => p.sprite.toLowerCase() === clave);
+  return encontrado ? encontrado.color : "var(--accent)";
+}
+function estiloTipo(tipo) {
+  const colores = {
+    fuego: { bg: "rgba(255, 87, 34, 0.22)", border: "#ff5722", color: "#ff8a65" },
+    agua: { bg: "rgba(41, 182, 246, 0.22)", border: "#29b6f6", color: "#81d4fa" },
+    electrico: { bg: "rgba(255, 214, 0, 0.22)", border: "#ffd600", color: "#fff176" },
+    eléctrico: { bg: "rgba(255, 214, 0, 0.22)", border: "#ffd600", color: "#fff176" },
+    planta: { bg: "rgba(102, 187, 106, 0.22)", border: "#66bb6a", color: "#a5d6a7" },
+    hielo: { bg: "rgba(77, 208, 225, 0.22)", border: "#4dd0e1", color: "#80deea" },
+    lucha: { bg: "rgba(239, 83, 80, 0.22)", border: "#ef5350", color: "#ef9a9a" },
+    veneno: { bg: "rgba(171, 71, 188, 0.22)", border: "#ab47bc", color: "#ce93d8" },
+    tierra: { bg: "rgba(212, 163, 115, 0.22)", border: "#d4a373", color: "#e6ccb2" },
+    volador: { bg: "rgba(100, 181, 246, 0.22)", border: "#64b5f6", color: "#90caf9" },
+    psiquico: { bg: "rgba(236, 64, 122, 0.22)", border: "#ec407a", color: "#f48fb1" },
+    psíquico: { bg: "rgba(236, 64, 122, 0.22)", border: "#ec407a", color: "#f48fb1" },
+    bicho: { bg: "rgba(156, 204, 101, 0.22)", border: "#9ccc65", color: "#c5e1a5" },
+    roca: { bg: "rgba(188, 170, 164, 0.22)", border: "#bcaaa4", color: "#d7ccc8" },
+    fantasma: { bg: "rgba(126, 87, 194, 0.22)", border: "#7e57c2", color: "#b39ddb" },
+    dragon: { bg: "rgba(92, 107, 192, 0.22)", border: "#5c6bc0", color: "#9fa8da" },
+    dragón: { bg: "rgba(92, 107, 192, 0.22)", border: "#5c6bc0", color: "#9fa8da" },
+    siniestro: { bg: "rgba(120, 144, 156, 0.22)", border: "#78909c", color: "#b0bec5" },
+    acero: { bg: "rgba(144, 164, 174, 0.22)", border: "#90a4ae", color: "#cfd8dc" },
+    hada: { bg: "rgba(244, 143, 177, 0.22)", border: "#f48fb1", color: "#f8bbd0" },
+    normal: { bg: "rgba(189, 189, 189, 0.22)", border: "#bdbdbd", color: "#e0e0e0" }
+  };
+  const clave = (tipo || "").toLowerCase().trim();
+  const t = colores[clave] || {
+    bg: "rgba(255, 255, 255, 0.12)",
+    border: "var(--accent)",
+    color: "var(--accent)"
+  };
+
+  return `background: ${t.bg}; border-color: ${t.border}; color: ${t.color};`;
+}
+function formatearPaso(texto) {
+  return texto.replace(/\[([a-zA-Z0-9_-]+):([^\]]+)\]/g, (_, poke, accion) => {
+    const col = colorDePoke(poke);
+    return `<span class="mov-poke" style="color: ${col}; text-shadow: 0 0 10px ${col}44;">${accion}</span>`;
+  });
+}
+cambiarTema("#c05bff");
+    function irInicio() {
+      estado.vista = "inicio";
+      render();
+    }
+
+    function verEquipo(idx) {
+      estado = { vista: "equipo", equipoIdx: idx, regionIdx: 0, gymIdx: 0 };
+      render();
+    }
+
+    function verRegion(rIdx) {
+      estado.vista = "region";
+      estado.regionIdx = rIdx;
+      render();
+    }
+
+    function verGimnasio(gIdx) {
+      estado.vista = "gimnasio";
+      estado.gymIdx = gIdx;
+      render();
+    }
+function irSiguienteRegion() {
+  const eq = EQUIPOS[estado.equipoIdx];
+  const siguienteIdx = estado.regionIdx + 1;
+
+  if (eq && eq.regiones && eq.regiones[siguienteIdx]) {
+    estado.regionIdx = siguienteIdx;
+    estado.gymIdx = 0;
+    estado.vista = "gimnasio";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    render();
+  } else {
+    // Si ya no hay más regiones en ese equipo, vuelve a la lista de la región actual
+    verRegion(estado.regionIdx);
+  }
+}
+    function render() {
+      const eq = EQUIPOS[estado.equipoIdx];
+
+      if (estado.vista === "inicio") {
+        app.innerHTML = `
+          <h1 class="titulo">EQUIPOS DE FARMEO</h1>
+          <div class="grid-equipos">
+            ${EQUIPOS.map((e, i) => `
+              <div class="card-equipo" onclick="verEquipo(${i})">
+                <div class="card-badge">${e.etiqueta}</div>
+                <h2>${e.nombre}</h2>
+                <p>${e.descripcion}</p>
+                <div class="mini-sprites">
+                  ${e.pokemon.map(p => `<img src="${spriteUrl(p.sprite)}" alt="${p.nombre}">`).join("")}
+                </div>
+                <span class="btn-abrir">ABRIR RUTA ›</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      if (estado.vista === "equipo") {
+        app.innerHTML = `
+          <button class="btn-back" onclick="irInicio()">‹ Volver a Equipos</button>
+          <div class="panel-equipo">
+            <span class="subtitulo">RERUN DE GIMNASIOS</span>
+            <h1>${eq.nombre}</h1>
+            <div class="roster">
+  ${eq.pokemon.map(p => `
+    <div class="poke-box" title="${p.objeto} (${p.naturaleza})">
+      <div class="circle" style="border-color: ${p.color}; box-shadow: 0 0 12px ${p.color}66;">
+        <img src="${spriteUrl(p.sprite)}" alt="${p.nombre}">
+      </div>
+      <strong style="color: ${p.color};">${p.nombre}</strong>
+    </div>
+  `).join("")}
+</div>
+            <button class="btn-primary" onclick="verGimnasio(0); estado.regionIdx = 0;">EMPEZAR RERUN ›</button>
+          </div>
+
+          <h3 class="sec-title">REGIONES (${eq.regiones.length})</h3>
+          <div class="lista-regiones">
+            ${eq.regiones.map((r, i) => `
+              <div class="row-card" onclick="verRegion(${i})">
+                <div>
+                  <strong>${r.nombre}</strong>
+                  <span>Gimnasios: ${r.rango}</span>
+                </div>
+                <span class="arrow">›</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      if (estado.vista === "region") {
+        const reg = eq.regiones[estado.regionIdx];
+        app.innerHTML = `
+          <button class="btn-back" onclick="verEquipo(${estado.equipoIdx})">‹ ${eq.nombre}</button>
+          <h1 class="titulo">GIMNASIOS DE ${reg.nombre.toUpperCase()}</h1>
+          ${reg.avisoRegion ? `<div class="alerta">${reg.avisoRegion}</div>` : ""}
+          <div class="lista-regiones">
+            ${reg.gimnasios.map((g, i) => `
+              <div class="row-card" onclick="verGimnasio(${i})">
+                <div class="gym-left">
+                  <span class="num">${g.numero}</span>
+                  <div>
+                    <strong>${g.ciudad} — ${g.lider}</strong>
+                    <span class="tipo" style="${estiloTipo(g.tipo)}">${g.tipo}</span>
+                  </div>
+                </div>
+                <div class="lead-sprites">
+                  ${g.leads.map(l => `<img src="${spriteUrl(l)}" alt="${l}">`).join("")}
+                  <span class="arrow">›</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      if (estado.vista === "gimnasio") {
+        const reg = eq.regiones[estado.regionIdx];
+        const gym = reg.gimnasios[estado.gymIdx];
+        const haySiguiente = estado.gymIdx < reg.gimnasios.length - 1;
+
+        app.innerHTML = `
+          <div class="nav-row">
+            <button class="btn-back" onclick="verRegion(${estado.regionIdx})">‹ Gimnasios de ${reg.nombre}</button>
+            <button class="btn-back" onclick="irInicio()">Inicio</button>
+          </div>
+
+          <div class="gym-header">
+            <span class="num big">${gym.numero}</span>
+            <div>
+              <h1>${gym.ciudad} <span class="tipo" style="${estiloTipo(gym.tipo)}">${gym.tipo}</span></h1>
+              <span class="subtitulo">LÍDER: ${gym.lider} • ${reg.nombre.toUpperCase()}</span>
+            </div>
+          </div>
+
+          <div class="lead-box">
+  <span>Sacar al inicio:</span>
+  <div class="lead-pair">
+    ${gym.leads.map(l => {
+      const col = colorDePoke(l);
+      return `
+        <div class="mini-lead">
+          <div class="circle lead-circle" style="border-color: ${col}; box-shadow: 0 0 12px ${col}66;">
+            <img src="${spriteUrl(l)}" alt="${l}">
+          </div>
+          <span style="color: ${col};">${l}</span>
+        </div>
+      `;
+    }).join("")}
+  </div>
+</div>
+          </div>
+
+          ${gym.aviso ? `<div class="alerta">${gym.aviso}</div>` : ""}
+
+          <div class="variantes">
+            ${gym.variantes.map(v => `
+              <div class="var-card">
+                <div class="var-title">VS. ${v.rival.toUpperCase()}</div>
+                ${v.pasos.map((paso, idx) => `
+                  <div class="paso">
+                    <span class="paso-num">${idx + 1}</span>
+                    <div>
+                      <small>TURNO ${idx + 1}</small>
+                      <p>${formatearPaso(paso)}</p>
+                    </div>
+                  </div>
+                `).join("")}
+                ${v.nota ? `<div class="nota-amarilla">⚠️ ${v.nota}</div>` : ""}
+              </div>
+            `).join("")}
+          </div>
+          <div class="footer-nav" style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:24px;">
+          ${
+            estado.gymIdx > 0
+              ? `<button type="button" class="btn-prev" onclick="verGimnasio(${estado.gymIdx - 1})">‹ Gimnasio anterior</button>`
+              : `<div></div>`
+          }
+          ${
+            haySiguiente
+              ? `<button type="button" class="btn-primary btn-next" onclick="verGimnasio(${estado.gymIdx + 1})">Siguiente Gimnasio ›</button>`
+              : EQUIPOS[estado.equipoIdx].regiones[estado.regionIdx + 1]
+                ? `<button type="button" class="btn-primary btn-next" onclick="irSiguienteRegion()">Siguiente región: ${EQUIPOS[estado.equipoIdx].regiones[estado.regionIdx + 1].nombre} ›</button>`
+                : `<button type="button" class="btn-primary btn-next" onclick="verRegion(${estado.regionIdx})">Finalizar región ✓</button>`
+          }
+        `;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
