@@ -14,7 +14,7 @@ const EQUIPOS = [
     regiones: [
       {
         nombre: "HOENN",
-        rango: "1–5",
+        rango: "1–6",
         avisoRegion: "Heatran inicia con Pañuelo Elegido equipado.",
         gimnasios: [
           {
@@ -26,21 +26,20 @@ const EQUIPOS = [
             aviso: "",
             variantes: [
               {
-                rival: "Houndoom",
-                pasos: ["[blastoise:SALPICAR] + [vanilluxe:VOZARRÓN]"]
+                rival: "Cualquier inicial",
+                pasos: [
+                  "[blastoise:SALPICAR] + [vanilluxe:DANZA LLUVIA]"
+                ],
               },
               {
-                rival: "Arcanine (Nv. 84) y Charizard/Typhlosion",
-                pasos: [
-                  "[blastoise:SALPICAR] + [vanilluxe:DANZA LLUVIA]",
-                  "[blastoise:SALPICAR] + [vanilluxe:VOZARRÓN]"
-                ],
+                rival: "Houndoom",
+                pasos: ["[blastoise:SALPICAR] + [vanilluxe:VOZARRÓN]"]
               },
               {
                 rival: "Arcanine (Nv. 85)",
                 pasos: [
                   "[blastoise:SALPICAR] + [vanilluxe:DANZA LLUVIA]",
-                  "[blastoise:SALPICAR] + [vanilluxe:VOZARRÓN]"
+                  "[blastoise:SALPICAR] + [vanilluxe:ATAQUE ESPECIAL X]"
                 ],
               }
             ]
@@ -73,8 +72,9 @@ const EQUIPOS = [
               },
               {
                 rival: "Staraptor + Hitmontop",
-                pasos: ["DEPENDES DE SER MAS RAPIDO",
-                "[vanilluxe:VENTISCA] + [blastoise:SALPICAR]"]
+                pasos: ["[vanilluxe:VENTISCA] + [blastoise:ATAQUE ESPECIAL X]",
+                  "SI SALEN EN OTRO TURNO [vanilluxe:VENTISCA] + [blastoise:SALPICAR]"
+                ]
               }
             ]
           },
@@ -84,21 +84,20 @@ const EQUIPOS = [
             lider: "Petra",
             tipo: "ROCA",
             leads: ["weezing", "blastoise"],
-            aviso: "",
+            aviso: "CURAR O USAR ZANAMA PARA RESTAURAR PP EN SALPICAR",
             variantes: [
               {
                 rival: "Cualquier inicial",
                 pasos: ["[weezing:BUENA BAZA] + [blastoise:SALPICAR]"]
               },
               {
-                rival: "Probopass + Cradily",
-                pasos: ["[weezing:BUENA BAZA] + [blastoise:SORPRESA]",
-                "SI SALE EN OTRO TURNO [weezing:BUENA BAZA] + [blastoise:SALPICAR]"]
+                rival: "GRAN PAJARO",
+                pasos: ["[weezing:ATAQUE ESPECIAL X] + [blastoise:SALPICAR]"]
               }
             ]
           },
           {
-            numero: "4.1",
+            numero: "5",
             ciudad: "Ciudad Petalia (OPCIONAL)",
             lider: "Norman",
             tipo: "NORMAL",
@@ -106,21 +105,25 @@ const EQUIPOS = [
             aviso: "",
             variantes: [
               {
+                rival: "Spinda/Blissey (4T)",
+                pasos: ["[heatran:ESTALLIDO] + [typhlosion:HUMAREDA]"]
+              },
+              {
                 rival: "Stantler",
                 pasos: ["[heatran:HUMAREDA] + [typhlosion:HUMAREDA]"]
               },
               {
-                rival: "Kecleon",
-                pasos: ["[heatran:HUMAREDA] + [typhlosion:ESTALLIDO]"]
+                rival: "Chansey (4T)",
+                pasos: ["[heatran:ESTALLIDO] + [typhlosion:ATAQUE ESPECIAL X]", "[heatran:ESTALLIDO] + [typhlosion:HUMAREDA]"]
               },
               {
-                rival: "Spinda/Blissey/Chansey (4T)",
-                pasos: ["[heatran:ESTALLIDO] + [typhlosion:HUMAREDA]"]
+                rival: "Kecleon",
+                pasos: ["[heatran:ATAQUE ESPECIAL X] + [typhlosion:ESTALLIDO]", "[heatran:HUMAREDA] + [typhlosion:ESTALLIDO]"]
               }
             ]
           },
           {
-            numero: "5",
+            numero: "6",
             ciudad: "Ciudad Arbolada",
             lider: "Alana",
             tipo: "Volador",
@@ -133,7 +136,7 @@ const EQUIPOS = [
               },
               {
                 rival: "Swellow",
-                pasos: ["[weezing:EXPLOSIÓN] + [blastoise:SALPICAR]","[vanilluxe:VENTISCA] + [meloetta:VOZARRÓN]"]
+                pasos: ["[weezing:EXPLOSIÓN] + [blastoise:SORPRESA]","[vanilluxe:VENTISCA] + [meloetta:VOZARRÓN]"]
               },
               {
                 rival: "Masquerain",
@@ -141,19 +144,19 @@ const EQUIPOS = [
               },
               {
                 rival: "Skarmory",
-                pasos: ["[weezing:EXPLOSIÓN] + [blastoise:SALPICAR]","[vanilluxe:RAYO HIELO] A ALTARIA + [meloetta:VOZARRÓN]"], 
+                pasos: ["[weezing:EXPLOSIÓN] + [blastoise:SALPICAR]","[vanilluxe:RAYO HIELO] A ALTARIA/NOCTAWL + [meloetta:VOZARRÓN]"], 
               },
             ]
           }
         ]
       },
       {
-         nombre: "TESELIA",
-        rango: "6–14",
-        avisoRegion: "Heatran inicia con Pañuelo Elegido equipado.",
+        nombre: "TESELIA",
+        rango: "7–16",
+        avisoRegion: "",
         gimnasios: [
           {
-            numero: 6,
+            numero: 7,
             ciudad: "Ciudad Porcelana",
             lider: "Camus",
             tipo: "BICHO",
@@ -162,7 +165,7 @@ const EQUIPOS = [
             variantes: [
                {
                 rival: "Gliscor",
-                pasos: ["[heatran:ESTALLIDO] + [blastoise:BURBUJA] A GLISCOR"]
+                pasos: ["[heatran:ESTALLIDO] + [blastoise:BURBUJA]"]
               },
               {
                 rival: "Shuckle/Volcarona",
@@ -175,7 +178,7 @@ const EQUIPOS = [
             ] 
           },
           {
-            numero: 7,
+            numero: 8,
             ciudad: "Ciudad Mayólica",
             lider: "Camila",
             tipo: "ELÉCTRICO",
@@ -183,8 +186,12 @@ const EQUIPOS = [
             aviso: "",
             variantes: [
               {
+                rival: "Milotic",
+                pasos: ["[meloetta:VOZARRÓN] + [blastoise:ATAQUE ESPECIAL X]", "[meloetta:VOZARRÓN] + CAMBIA A [typhlosion:TYPHLOSION]", "[meloetta:VOZARRÓN] + [typhlosion:ESTALLIDO]"]
+              },
+              {
                 rival: "Emolga",
-                pasos: ["[meloetta:VOZARRÓN] + [blastoise:SALPICAR]"]
+                pasos: ["[meloetta:VOZARRÓN] + [blastoise:SALPICAR]", "[meloetta:ATAQUE ESPECIAL X] + [blastoise:SALPICAR]"]
               },
               {
                 rival: "Milotic",
@@ -192,12 +199,16 @@ const EQUIPOS = [
               },
               {
                 rival: "Stunfisk",
-                pasos: ["CAMBIA A [vanilluxe:VANILLUXE] + [blastoise:SALPICAR]", "[vanilluxe:VENTISCA] + [blastoise:SALPICAR]"]
-              }
+                pasos: ["CAMBIA A [vanilluxe:VANILLUXE] + [blastoise:SALPICAR]", "[vanilluxe:VOZARRÓN] + [blastoise:SALPICAR]"]
+              },
+              {
+                rival: "Galvantula/X2 Intimidacion",
+                pasos: ["[meloetta:VOZARRÓN] + [blastoise:SALPICAR]"]
+              },
             ] 
           },
           {
-            numero: 8,
+            numero: 9,
             ciudad: "Ciudad Fayenza",
             lider: "Yakón",
             tipo: "TIERRA",
@@ -205,12 +216,12 @@ const EQUIPOS = [
             aviso: "Cura o Restaura los PP de Salpicar a Blastoide antes de entrar",
             variantes: [
               {
-                rival: "Seismitoad",
-                pasos: ["[vanilluxe:VENTISCA] + [blastoise:BURBUJA]"]
-              },
-              {
                 rival: "Sandslash",
                 pasos: ["[vanilluxe:DANZA LLUVIA] + [blastoise:SALPICAR]"]
+              },
+              {
+                rival: "Seismitoad",
+                pasos: ["[vanilluxe:VENTISCA] + [blastoise:ATAQUE ESPECIAL X]", "[vanilluxe:VENTISCA] + [blastoise:BURBUJA]"]
               },
               {
                 rival: "Steelix",
@@ -218,16 +229,16 @@ const EQUIPOS = [
               },
               {
                 rival: "Torterra",
-                pasos: ["[vanilluxe:VENTISCA] + [blastoise:SALPICAR]", "Cambia a [meloetta:MELOETTA] + [blastoise:SALPICAR]"]
+                pasos: ["[vanilluxe:VENTISCA] + [blastoise:SALPICAR]", "Cambia a [meloetta:MELOETTA] + [blastoise:SALPICAR]", "[meloetta:VOZARRÓN] + [blastoise:SALPICAR]"]
               },
               {
                 rival: "Excadrill",
-                pasos: ["CAMBIA A [weezing:WEEZING] + [blastoise:SALPICAR] ", "SI SALE FLYGON [weezing:BUENA BAZA] + [blastoise:SALPICAR]", "SI NO SALE FLYGON [weezing:DANZA LLUVIA] + [blastoise:SALPICAR]"]
+                pasos: ["CAMBIA A [weezing:WEEZING] + [blastoise:SALPICAR] ", "SI SALE FLYGON [weezing:ATAQUE ESPECIAL X] + [blastoise:SALPICAR]", "SI NO SALE FLYGON [weezing:DANZA LLUVIA] + [blastoise:SALPICAR]"]
               }
             ]
           },
           {
-            numero: 9,
+            numero: 10,
             ciudad: "Ciudad Loza",
             lider: "Gerania",
             tipo: "VOLADOR",
@@ -240,17 +251,17 @@ const EQUIPOS = [
               },
               {
                 rival: "Unfezant",
-                pasos: ["[vanilluxe:VOZARRÓN] + [blastoise:SALPICAR]", "SI [blastoise:BLASTOISE] MUERE ENTRA [meloetta:MELOETTA] Y USA [meloetta:RAYO]"]
+                pasos: ["[vanilluxe:VOZARRÓN] + [blastoise:SALPICAR]", "VS PELIPPER/SWANNA [vanilluxe:VOZARRÓN] + [blastoise:SALPICAR]", "VS OTRO POKE [vanilluxe:ATAQUE ESPECIAL X] + [blastoise:SALPICAR]"]
               },
             ]
           },
           {
-            numero: "10",
+            numero: 11,
             ciudad: "Ciudad Teja",
             lider: "Junco",
             tipo: "HIELO",
             leads: ["heatran", "typhlosion"],
-            aviso: "",
+            aviso: "Presta atención a los PP de Heatran despues de Terminar",
             variantes: [
               {
                 rival: "Cualquier Inicial",
@@ -258,12 +269,12 @@ const EQUIPOS = [
               },
               {
                 rival: "Beartic",
-                pasos: ["[heatran:ESTALLIDO] + [typhlosion:HUMAREDA]", "[heatran:ESTALLIDO] + [typhlosion:ATAQUE ESPECIAL X]"]
+                pasos: ["[heatran:ESTALLIDO] + [typhlosion:HUMAREDA]", "[heatran:ESTALLIDO] + [typhlosion:ATAQUE ESPECIAL X]", "[heatran:ESTALLIDO] + [typhlosion:HUMAREDA]"]
               }
             ]
           },    
           {
-            numero: "11",
+            numero: 12,
             ciudad: "Ciudad Gres",
             lider: "Millo",
             tipo: "PLANTA",
@@ -272,12 +283,12 @@ const EQUIPOS = [
             variantes: [
               {
                 rival: "Cualquier Inicial",
-                pasos: ["[weezing:BILLIS] + [typhlosion:ESTALLIDO]"]
+                pasos: ["[weezing:ÁCIDO] + [typhlosion:ESTALLIDO]"]
               }
             ]
           },    
           {
-            numero: "12",
+            numero: 13,
             ciudad: "Ciudad Gres",
             lider: "Maíz",
             tipo: "AGUA",
@@ -286,7 +297,7 @@ const EQUIPOS = [
             variantes: [
               {
                 rival: "Cualquier Inicial",
-                pasos: ["[weezing:BUENA BAZA] + [typhlosion:ESTALLIDO]"]
+                pasos: ["[weezing:ATAQUE ESPECIAL X] + [typhlosion:ESTALLIDO]", "[weezing:BUENA BAZA] + [typhlosion:ESTALLIDO]"]
               },
               {
                 rival: "Slowbro",
@@ -295,7 +306,7 @@ const EQUIPOS = [
             ]
           },  
           {
-            numero: "13",
+            numero: 14,
             ciudad: "Ciudad Gres",
             lider: "Zeo",
             tipo: "FUEGO",
@@ -309,7 +320,7 @@ const EQUIPOS = [
             ]
           },  
           {
-            numero: "13.1",
+            numero: 15,
             ciudad: "Ciudad Esmalte (OPCIONAL)",
             lider: "Aloe",
             tipo: "NORMAL",
@@ -317,25 +328,21 @@ const EQUIPOS = [
             aviso: "Asegúrate de tener a Typhlosion vivo y con full PP",
             variantes: [
               {
-                rival: "Dragonite/Braviary",
-                pasos: ["[typhlosion:ESTALLIDO] + [weezing:BUENA BAZA]"]
-              },
-              {
                 rival: "Chansey + Blissey",
                 pasos: ["[typhlosion:ESTALLIDO] + [weezing:EXPLOSIÓN]", "[vanilluxe:VENTISCA] + [blastoise:SALPICAR]"]
               },
               {
-                rival: "Stantler",
+                rival: "Stantler/Dragonite/Braviary",
                 pasos: ["[typhlosion:ESTALLIDO] + [weezing:BUENA BAZA] PRIORIZA A CHANSEY/BLISSEY"]
               },
               {
                 rival: "Snorlax",
-                pasos: ["[typhlosion:ESTALLIDO] + [weezing:BUENA BAZA] TESTEO (DAR VELO X)"]
+                pasos: ["[typhlosion:ESTALLIDO] + [weezing:ATAQUE ESPECIAL X]", "[typhlosion:ESTALLIDO] + [weezing:BUENA BAZA]"]
               },
             ]
           },  
           {
-            numero: "14",
+            numero: 16,
             ciudad: "Ciudad Caolín",
             lider: "Iris",
             tipo: "DRAGÓN",
@@ -343,7 +350,7 @@ const EQUIPOS = [
             aviso: "Si tienes heridos o debilitados no es obligatorio curar aún (usa objetos o cura solo si faltan PP). Viaja a Kanto.",
             variantes: [
               {
-                rival: "Serperior/Dragonit/Druddigon",
+                rival: "Serperior/Dragonit",
                 pasos: ["[vanilluxe:VENTISCA] + [meloetta:VOZARRÓN]"]
               },
               {
@@ -351,18 +358,182 @@ const EQUIPOS = [
                 pasos: ["[vanilluxe:VENTISCA] + [meloetta:PSÍQUICO]"]
               },
               {
+                rival: "Druddigon",
+                pasos: ["[vanilluxe:ATAQUE ESPECIAL X] + [meloetta:VOZARRÓN]"]
+              },
+              {
                 rival: "Hydreigon (Typhlosion debilitado)",
                 pasos: ["[vanilluxe:VENTISCA] + [meloetta:RAYO] PRIORIZAR A AGGRON/HAXORUS"]
               },
               {
                 rival: "Hydreigon (Typhlosion vivo)",
-                pasos: ["[vanilluxe:VENTISCA] + [meloetta:MELOETTA] CAMBIA A [typhlosion:TYPHLOSION]", "[vanilluxe:VENTISCA] + [typhlosion:ESTALLIDO]", "SI [typhlosion:TYPHLOSION] MUERE ENTRA [meloetta:MELOETTA] Y USA [meloetta:PSÍQUICO]"]
+                pasos: ["[vanilluxe:VENTISCA] + CAMBIA A [typhlosion:TYPHLOSION]", "[vanilluxe:VENTISCA] + [typhlosion:ESTALLIDO]", "SI [typhlosion:TYPHLOSION] MUERE ENTRA [meloetta:MELOETTA] Y USA [meloetta:PSÍQUICO]"]
               }
             ]
           }, 
         ]   
+      },
+      {
+        nombre: "KANTO",
+        rango: "17–23",
+        avisoRegion: "Equipar Gafas Elegidas a Hetran antes del Gimnasio de Ciudad Azulona",
+        gimnasios: [
+          {
+            numero: 17,
+            ciudad: "Ciudad Carmín",
+            lider: "Surge",
+            tipo: "ELÉCTRICO",
+            leads: ["meloetta", "heatran"],
+            aviso: "LUEGO DE ESTE GIMNASIO CURAR",
+            variantes: [
+              {
+                rival: "Cualquier inicial",
+                pasos: ["[meloetta:VOZARRÓN] + [heatran:ESTALLIDO]"]
+              },
+              {
+                rival: "Pelipper/Politoed",
+                pasos: ["[meloetta:VOZARRÓN] + [heatran:ATAQUE ESPECIAL X]", "[meloetta:VOZARRÓN] + [heatran:CUALQUIER MOVIMIENTO]"]
+              }
+            ]
+          },
+          {
+            numero: 18,
+            ciudad: "Ciudad Azafrán (OPCIONAL)",
+            lider: "Sabrina",
+            tipo: "PSÍQUICO",
+            leads: ["weezing", "typhlosion"],
+            aviso: "",
+            variantes: [
+              {
+                rival: "Slowking/Lapras (4T)",
+                pasos: ["[weezing:BUENA BAZA] + [typhlosion:ESTALLIDO]"]
+              },
+              {
+                rival: "Metagross",
+                pasos: ["[blastoise:BLASTOISE] + [typhlosion:ESTALLIDO]", "[blastoise:SALPICAR] + [typhlosion:ESTALLIDO]"]
+              },
+              {
+                rival: "Scizor",
+                pasos: ["CAMBIA A [meloetta:MELOETTA] + [typhlosion:ESTALLIDO]", "[meloetta:VOZARRÓN] + [typhlosion:ESTALLIDO]"]
+              },
+              {
+                rival: "Snorlax",
+                pasos: ["METODO 1: [weezing:ATAQUE ESPECIAL X] + [typhlosion:ESTALLIDO], T2: [weezing:VELOCIDAD X] + [typhlosion:ESTALLIDO]", "METODO 2: [weezing:EXPLOSIÓN] + [typhlosion:ESTALLIDO], T2: [meloetta:VOZARRÓN] + [blastoise:REFUERZO]"] 
+              },
+            ]
+          },
+          {
+            numero: 19,
+            ciudad: "Ciudad Azulona",
+            lider: "Erika",
+            tipo: "PLANTA",
+            leads: ["heatran", "Typhlosion"],
+            aviso: "EQUIPAR GAFAS ELEGIDAS A HEATRAN ANTES DE INICIAR EL COMBATE",
+            variantes: [
+              {
+                rival: "Cualquier inicial",
+                pasos: ["[heatran:ESTALLIDO] + CAMBIA A [weezing:WEEZING]", "[heatran:ESTALLIDO] + [weezing:BUENA BAZA]"]
+              },
+              {
+                rival: "Dragonite",
+                pasos: ["[heatran:ESTALLIDO] + [typhlosion:HUMAREDA]", "[heatran:ESTALLIDO] + CAMBIA A [weezing:WEEZING]", "[heatran:ESTALLIDO] + [weezing:BUENA BAZA]"]
+              }
+            ]
+          },
+          {
+            numero: 20,
+            ciudad: "Ciudad Fucsia",
+            lider: "Koga",
+            tipo: "VENENO",
+            leads: ["meloetta", "heatran"],
+            aviso: "",
+            variantes: [
+              {
+                rival: "Ariados/Beedrill",
+                pasos: ["[meloetta:IDA Y VUELTA] + [heatran:ESTALLIDO]", "[weezing:BUENA BAZA] + [heatran:ESTALLIDO]"]
+              },
+              {
+                rival: "Tentacruel",
+                pasos: ["[meloetta:VOZARRÓN] + [heatran:ATAQUE ESPECIAL X]", "[meloetta:VOZARRÓN] + [heatran:ESTALLIDO]"]
+              },
+              {
+                rival: "Nidoqueen",
+                pasos: ["[meloetta:VELOCIDAD X] + [heatran:ESTALLIDO]", "CASO 1 (ZOROARK): [meloetta:VOZARRÓN] + [heatran:ESTALLIDO]", "CASO 2 (GENGAR + ELECTRODE): [meloetta:IDA Y VUELTA] + [heatran:ESTALLIDO], LUEGO [vanilluxe:VENTISCA] + [heatran:ESTALLIDO]", "CASO 3 (GENGAR + VOLADOR): [meloetta:IDA Y VUELTA] + [heatran:ESTALLIDO], LUEGO [typhlosion:HUMAREDA] + [heatran:ESTALLIDO]", "CASO 4 (NO APARECE GENGAR): [meloetta:RAYO] + [heatran:ESTALLIDO]"]
+              },
+            ]
+          },
+          {
+            numero: 21,
+            ciudad: "Isla Canela",
+            lider: "Blaine",
+            tipo: "FUEGO",
+            leads: ["weezing", "blastoise"],
+            aviso: "Si te quedan menos de 26 minutos, puedes saltarte este gimnasio.",
+            variantes: [
+              {
+                rival: "Moltres",
+                pasos: ["[weezing:ATAQUE ESPECIAL X] + [blastoise:SALPICAR]", "[weezing:BUENA BAZA] + [blastoise:SALPICAR]"]
+              },  
+              {
+                rival: "Flareon",
+                pasos: ["[weezing:DANZA LLUVIA] + [blastoise:SALPICAR]"]
+              },
+              {
+                rival: "Charizard/Typhlosion/Arcanine",
+                pasos: ["CAMBIA A [vanilluxe:VANILLUXE] + [blastoise:SALPICAR]", "[vanilluxe:VENTISCA] + [blastoise:SALPICAR]"]
+              }
+            ]
+          },
+          {
+            numero: 22,
+            ciudad: "Ciudad Plateada",
+            lider: "Brock",
+            tipo: "ROCA",
+            leads: ["weezing", "blastoise"],
+            aviso: "",
+            variantes: [
+              {
+                rival: "Toxicroak",
+                pasos: ["[weezing:BUENA BAZA] + [blastoise:SALPICAR]"]
+              },
+              {
+                rival: "Swampert",
+                pasos: ["[weezing:BUENA BAZA] PRIORIZA A STEELIX/CROBAT + [blastoise:SALPICAR]"]
+              },
+              {
+                rival: "Ludicolo",
+                pasos: ["[weezing:BUENA BAZA] PRIORIZA A KABUTOPS/RELICANTH + [blastoise:SALPICAR]"]
+              },
+              {
+                rival: "Tyranitar + Golem",
+                pasos: ["[weezing:ATAQUE ESPECIAL X] + [blastoise:SALPICAR]", "[weezing:BUENA BAZA] + [blastoise:SALPICAR]"]
+              },  
+              {
+                rival: "Slowbro",
+                pasos: ["[weezing:EXPLOSIÓN] + [blastoise:SALPICAR]", "[vanilluxe:VENTISCA] + [meloetta:VOZARRÓN]"]
+              }  
+            ]
+          },
+          {
+            numero: 23,
+            ciudad: "Ciudad Celeste",
+            lider: "Misty",
+            tipo: "AGUA",
+            leads: ["weezing", "meloetta"],
+            aviso: "DESPUES DE ESTE GYM CURAR. VIAJA A JHOTO",
+            variantes: [
+              {
+                rival: "Cualquier inicial",
+                pasos: ["[weezing:ATAQUE ESPECIAL X] + [meloetta:VOZARRÓN]", "[weezing:ÁCIDO] + [meloetta:VOZARRÓN]"]
+              },
+              {
+                rival: "Carracosta",
+                pasos: ["[weezing:EXPLOSIÓN] + [meloetta:RAYO] A CARRACOSTA", "[typhlosion:HUMAREDA] + [heatran:ESTALLIDO]"]
+              }
+            ]
+          }
+        ]
       }
-      // Aquí puedes copiar y pegar el bloque de Teselia, Kanto, Johto y Sinnoh...
     ]
   }
 ];
