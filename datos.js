@@ -39,7 +39,8 @@ const EQUIPOS = [
                 rival: "Arcanine (Nv. 85)",
                 pasos: [
                   "[blastoise:SALPICAR] + [vanilluxe:DANZA LLUVIA]",
-                  "[blastoise:SALPICAR] + [vanilluxe:ATAQUE ESPECIAL X]"
+                  "[blastoise:SALPICAR] + [vanilluxe:ATAQUE ESPECIAL X]",
+                  "[blastoise:SALPICAR] + [vanilluxe:DANZA LLUVIA]"
                 ],
               }
             ]
@@ -50,7 +51,7 @@ const EQUIPOS = [
             lider: "Erico",
             tipo: "ELÉCTRICO",
             leads: ["heatran", "meloetta"],
-            aviso: "Pikachu puede usar Sorpresa pero no importa",
+            aviso: "PIKACHU PUEDE USAR SORPRESA PERO NO IMPORTA",
             variantes: [
               {
                 rival: "Cualquier inicial",
@@ -64,7 +65,7 @@ const EQUIPOS = [
             lider: "Marcial",
             tipo: "LUCHA",
             leads: ["vanilluxe", "blastoise"],
-            aviso: "",
+            aviso: "LUEGO DE ESTE GIMNASIO USAR ZANAMA PARA RESTAURAR PP EN SALPICAR",
             variantes: [
               {
                 rival: "Cualquier inicial",
@@ -73,7 +74,7 @@ const EQUIPOS = [
               {
                 rival: "Staraptor + Hitmontop",
                 pasos: ["[vanilluxe:VENTISCA] + [blastoise:ATAQUE ESPECIAL X]",
-                  "SI SALEN EN OTRO TURNO [vanilluxe:VENTISCA] + [blastoise:SALPICAR]"
+                  "[vanilluxe:VENTISCA] + [blastoise:SALPICAR]"
                 ]
               }
             ]
@@ -84,15 +85,16 @@ const EQUIPOS = [
             lider: "Petra",
             tipo: "ROCA",
             leads: ["weezing", "blastoise"],
-            aviso: "CURAR O USAR ZANAMA PARA RESTAURAR PP EN SALPICAR",
+            aviso: "",
             variantes: [
               {
                 rival: "Cualquier inicial",
                 pasos: ["[weezing:BUENA BAZA] + [blastoise:SALPICAR]"]
               },
               {
-                rival: "GRAN PAJARO",
-                pasos: ["[weezing:ATAQUE ESPECIAL X] + [blastoise:SALPICAR]"]
+                rival: "Archeops",
+                pasos: ["[weezing:BUENA BAZA] + [blastoise:SALPICAR]",
+                  "SI APARECE (PROBOPASS + CRADILY): [weezing:ATAQUE ESPECIAL X] + [blastoise:SALPICAR]"]
               }
             ]
           },
@@ -128,7 +130,7 @@ const EQUIPOS = [
             lider: "Alana",
             tipo: "Volador",
             leads: ["weezing", "blastoise"],
-            aviso: "DESPUES DE ESTE GYM CURAR. VIAJA A TESELIA",
+            aviso: "DESPUES DE ESTE GYM CURAR Y VIAJAR A TESELIA",
             variantes: [
               {
                 rival: "Pelipper",
@@ -136,7 +138,7 @@ const EQUIPOS = [
               },
               {
                 rival: "Swellow",
-                pasos: ["[weezing:EXPLOSIÓN] + [blastoise:SORPRESA]","[vanilluxe:VENTISCA] + [meloetta:VOZARRÓN]"]
+                pasos: ["[weezing:EXPLOSIÓN] + [blastoise:SALPICAR]","[vanilluxe:VENTISCA] + [meloetta:VOZARRÓN]"]
               },
               {
                 rival: "Masquerain",
@@ -144,7 +146,7 @@ const EQUIPOS = [
               },
               {
                 rival: "Skarmory",
-                pasos: ["[weezing:EXPLOSIÓN] + [blastoise:SALPICAR]","[vanilluxe:RAYO HIELO] A ALTARIA/NOCTAWL + [meloetta:VOZARRÓN]"], 
+                pasos: ["[weezing:EXPLOSIÓN] + [blastoise:SALPICAR]","[vanilluxe:RAYO HIELO] A ALTARIA/NOCTOWL + [meloetta:VOZARRÓN]"], 
               },
             ]
           }
@@ -183,27 +185,23 @@ const EQUIPOS = [
             lider: "Camila",
             tipo: "ELÉCTRICO",
             leads: ["meloetta", "blastoise"],
-            aviso: "",
+            aviso: "LUEGO DE ESTE GIMNASIO CURAR LOS PP EN SALPICAR",
             variantes: [
               {
-                rival: "Milotic",
-                pasos: ["[meloetta:VOZARRÓN] + [blastoise:ATAQUE ESPECIAL X]", "[meloetta:VOZARRÓN] + CAMBIA A [typhlosion:TYPHLOSION]", "[meloetta:VOZARRÓN] + [typhlosion:ESTALLIDO]"]
+                rival: "Galvantula/X2 Intimidacion",
+                pasos: ["[meloetta:VOZARRÓN] + [blastoise:SALPICAR]"]
               },
               {
                 rival: "Emolga",
                 pasos: ["[meloetta:VOZARRÓN] + [blastoise:SALPICAR]", "[meloetta:ATAQUE ESPECIAL X] + [blastoise:SALPICAR]"]
               },
               {
-                rival: "Milotic",
-                pasos: ["[meloetta:VOZARRÓN] + CAMBIA A [typhlosion:TYPHLOSION]", "[meloetta:VOZARRÓN] + [typhlosion:ESTALLIDO]"]
-              },
-              {
                 rival: "Stunfisk",
                 pasos: ["CAMBIA A [vanilluxe:VANILLUXE] + [blastoise:SALPICAR]", "[vanilluxe:VOZARRÓN] + [blastoise:SALPICAR]"]
               },
               {
-                rival: "Galvantula/X2 Intimidacion",
-                pasos: ["[meloetta:VOZARRÓN] + [blastoise:SALPICAR]"]
+                rival: "Milotic",
+                pasos: ["[meloetta:VOZARRÓN] + [blastoise:ATAQUE ESPECIAL X]", "[meloetta:VOZARRÓN] + CAMBIA A [typhlosion:TYPHLOSION]", "[meloetta:VOZARRÓN] + [typhlosion:ESTALLIDO]"]
               },
             ] 
           },
@@ -213,7 +211,7 @@ const EQUIPOS = [
             lider: "Yakón",
             tipo: "TIERRA",
             leads: ["vanilluxe", "blastoise"],
-            aviso: "Cura o Restaura los PP de Salpicar a Blastoide antes de entrar",
+            aviso: "",
             variantes: [
               {
                 rival: "Sandslash",
@@ -243,7 +241,7 @@ const EQUIPOS = [
             lider: "Gerania",
             tipo: "VOLADOR",
             leads: ["vanilluxe", "blastoise"],
-            aviso: "Cura los PS de Blastoise",
+            aviso: "CURA A BLASTOISE SI RECIBIÓ DAÑO EN EL ANTERIOR GIMNASIO",
             variantes: [
               {
                 rival: "Cualquier inicial",
@@ -251,7 +249,7 @@ const EQUIPOS = [
               },
               {
                 rival: "Unfezant",
-                pasos: ["[vanilluxe:VOZARRÓN] + [blastoise:SALPICAR]", "VS PELIPPER/SWANNA [vanilluxe:VOZARRÓN] + [blastoise:SALPICAR]", "VS OTRO POKE [vanilluxe:ATAQUE ESPECIAL X] + [blastoise:SALPICAR]"]
+                pasos: ["[vanilluxe:VOZARRÓN] + [blastoise:SALPICAR] (MIRA TU SITUACION)", "VS PELIPPER/SWANNA [vanilluxe:VOZARRÓN] + [blastoise:SALPICAR]", "VS OTRO POKE [vanilluxe:ATAQUE ESPECIAL X] + [blastoise:SALPICAR]"]
               },
             ]
           },
@@ -261,7 +259,7 @@ const EQUIPOS = [
             lider: "Junco",
             tipo: "HIELO",
             leads: ["heatran", "typhlosion"],
-            aviso: "Presta atención a los PP de Heatran despues de Terminar",
+            aviso: "PRESTA ATENCIÓN A LOS PP DE HEATRAN",
             variantes: [
               {
                 rival: "Cualquier Inicial",
@@ -311,7 +309,7 @@ const EQUIPOS = [
             lider: "Zeo",
             tipo: "FUEGO",
             leads: ["vanilluxe", "blastoise"],
-            aviso: "Al termniar este Gimnasio debes quedar con un PP en Salpicar y 4 PP en Ventisca",
+            aviso: "AL TERMINAR ESTE GIMNASIO DEBES TENER UN PP EN SALPICAR Y 4 EN VENTICA",
             variantes: [
               {
                 rival: "Cualquier Inicial",
@@ -325,7 +323,7 @@ const EQUIPOS = [
             lider: "Aloe",
             tipo: "NORMAL",
             leads: ["typhlosion", "weezing"],
-            aviso: "Asegúrate de tener a Typhlosion vivo y con full PP",
+            aviso: "ASEGÚRATE DE TENER A TYPHLOSION VIVO Y CON FULL PP",
             variantes: [
               {
                 rival: "Chansey + Blissey",
@@ -347,10 +345,10 @@ const EQUIPOS = [
             lider: "Iris",
             tipo: "DRAGÓN",
             leads: ["vanilluxe", "meloetta"],
-            aviso: "Si tienes heridos o debilitados no es obligatorio curar aún (usa objetos o cura solo si faltan PP). Viaja a Kanto.",
+            aviso: "SI TIENES HERIDO O BEDILITADOS NO ES NECESARIO CURAR (USAR ZANAMAS SOLO SI FALTAN PP). LUEGO VIAJA A KANTO",
             variantes: [
               {
-                rival: "Serperior/Dragonit",
+                rival: "Serperior/Dragonite",
                 pasos: ["[vanilluxe:VENTISCA] + [meloetta:VOZARRÓN]"]
               },
               {
@@ -359,11 +357,13 @@ const EQUIPOS = [
               },
               {
                 rival: "Druddigon",
-                pasos: ["[vanilluxe:ATAQUE ESPECIAL X] + [meloetta:VOZARRÓN]"]
+                pasos: ["[vanilluxe:ATAQUE ESPECIAL X] + [meloetta:VOZARRÓN]",
+                  "[vanilluxe:VENTISCA] + [meloetta:VOZARRÓN]"
+                ]
               },
               {
                 rival: "Hydreigon (Typhlosion debilitado)",
-                pasos: ["[vanilluxe:VENTISCA] + [meloetta:RAYO] PRIORIZAR A AGGRON/HAXORUS"]
+                pasos: ["[vanilluxe:VENTISCA] + [meloetta:RAYO] PRIORIZAR A AGGRON/LAPRAS/HAXORUS"]
               },
               {
                 rival: "Hydreigon (Typhlosion vivo)",
@@ -384,7 +384,7 @@ const EQUIPOS = [
             lider: "Surge",
             tipo: "ELÉCTRICO",
             leads: ["meloetta", "heatran"],
-            aviso: "LUEGO DE ESTE GIMNASIO CURAR",
+            aviso: "CURAR DESPUES DE ESTE GIMNASIO",
             variantes: [
               {
                 rival: "Cualquier inicial",
@@ -402,7 +402,7 @@ const EQUIPOS = [
             lider: "Sabrina",
             tipo: "PSÍQUICO",
             leads: ["weezing", "typhlosion"],
-            aviso: "CURAR DESPUES DE ESTE GIMNASIO",
+            aviso: "",
             variantes: [
               {
                 rival: "Slowking/Lapras (4T)",
@@ -410,7 +410,7 @@ const EQUIPOS = [
               },
               {
                 rival: "Metagross",
-                pasos: ["[blastoise:BLASTOISE] + [typhlosion:ESTALLIDO]", "[blastoise:SALPICAR] + [typhlosion:ESTALLIDO]"]
+                pasos: ["CAMBIA A [blastoise:BLASTOISE] + [typhlosion:ESTALLIDO]", "[blastoise:SALPICAR] + [typhlosion:ESTALLIDO]"]
               },
               {
                 rival: "Scizor",
@@ -418,7 +418,8 @@ const EQUIPOS = [
               },
               {
                 rival: "Snorlax",
-                pasos: ["METODO 1: [weezing:ATAQUE ESPECIAL X] + [typhlosion:ESTALLIDO], T2: [weezing:VELOCIDAD X] + [typhlosion:ESTALLIDO]", "METODO 2: [weezing:EXPLOSIÓN] + [typhlosion:ESTALLIDO], T2: [meloetta:VOZARRÓN] + [blastoise:REFUERZO]"] 
+                pasos: ["[weezing:ATAQUE ESPECIAL X] + [typhlosion:ESTALLIDO]", 
+                  "[weezing:VELOCIDAD X] + [typhlosion:ESTALLIDO]"] 
               },
             ]
           },
@@ -428,7 +429,7 @@ const EQUIPOS = [
             lider: "Erika",
             tipo: "PLANTA",
             leads: ["heatran", "Typhlosion"],
-            aviso: "EQUIPAR GAFAS ELEGIDAS A HEATRAN ANTES DE INICIAR EL COMBATE",
+            aviso: "EQUIPAR GAFAS ELEGIDAS A HEATRAN ANTES DE INICIAR EL GIMNASIO",
             variantes: [
               {
                 rival: "Cualquier inicial",
@@ -458,7 +459,7 @@ const EQUIPOS = [
               },
               {
                 rival: "Nidoqueen",
-                pasos: ["[meloetta:VELOCIDAD X] + [heatran:ESTALLIDO]", "CASO 1 (ZOROARK): [meloetta:VOZARRÓN] + [heatran:ESTALLIDO]", "CASO 2 (GENGAR + ELECTRODE): [meloetta:IDA Y VUELTA] + [heatran:ESTALLIDO], LUEGO [vanilluxe:VENTISCA] + [heatran:ESTALLIDO]", "CASO 3 (GENGAR + VOLADOR): [meloetta:IDA Y VUELTA] + [heatran:ESTALLIDO], LUEGO [typhlosion:HUMAREDA] + [heatran:ESTALLIDO]", "CASO 4 (NO APARECE GENGAR): [meloetta:RAYO] + [heatran:ESTALLIDO]"]
+                pasos: ["[meloetta:VELOCIDAD X] + [heatran:ESTALLIDO] (MIRA TU CASO)", "CASO 1 (ZOROARK): [meloetta:VOZARRÓN] + [heatran:ESTALLIDO]", "CASO 2 (GENGAR + ELECTRODE): [meloetta:IDA Y VUELTA] + [heatran:ESTALLIDO], LUEGO [vanilluxe:VENTISCA] + [heatran:ESTALLIDO]", "CASO 3 (GENGAR + VOLADOR): [meloetta:IDA Y VUELTA] + [heatran:ESTALLIDO], LUEGO [typhlosion:HUMAREDA] + [heatran:ESTALLIDO]", "CASO 4 (NO APARECE GENGAR): [meloetta:RAYO] + [heatran:ESTALLIDO]"]
               },
             ]
           },
@@ -490,7 +491,7 @@ const EQUIPOS = [
             lider: "Brock",
             tipo: "ROCA",
             leads: ["weezing", "blastoise"],
-            aviso: "",
+            aviso: "CURAR DESPUES SOLO SI WEEZING MUERE EN ESTE GIMNASIO",
             variantes: [
               {
                 rival: "Toxicroak",
@@ -520,7 +521,7 @@ const EQUIPOS = [
             lider: "Misty",
             tipo: "AGUA",
             leads: ["weezing", "meloetta"],
-            aviso: "DESPUES DE ESTE GYM CURAR. VIAJA A JHOTO",
+            aviso: "DESPUES DE ESTE GYM CURAR Y VIAJAR A JHOTO",
             variantes: [
               {
                 rival: "Cualquier inicial",
@@ -557,7 +558,7 @@ const EQUIPOS = [
               },
               {
                 rival: "Klinklang",
-                pasos: ["[weezing:BUENA BAZA] + [typhlosion:ESTALLIDO]", "SI APARECE (BLASTOIDE + TOGEKISS): [weezing:ATAQUE ESPECIAL X] + [typhlosion:ESTALLIDO]"]
+                pasos: ["[weezing:BUENA BAZA] + [typhlosion:ESTALLIDO]", "SI APARECE (BLASTOISE + TOGEKISS): [weezing:ATAQUE ESPECIAL X] + [typhlosion:ESTALLIDO]"]
               }
             ] 
           },
@@ -575,7 +576,7 @@ const EQUIPOS = [
               },
               {
                 rival: "Tauros",
-                pasos: ["[meloetta:VOZARRÓN] + [typhlosion:INCINERAR]"]
+                pasos: ["[meloetta:VOZARRÓN] + [typhlosion:CALCINACIÓN]"]
               },
               {
                 rival: "Ambipom",
@@ -615,7 +616,7 @@ const EQUIPOS = [
           },
           {
             numero: 27,
-            ciudad: "Ciudad Orquidea (TESTEANDO)",
+            ciudad: "Ciudad Orquidea",
             lider: "Aníbal",
             tipo: "LUCHA",
             leads: ["meloetta", "heatran"],
@@ -631,7 +632,7 @@ const EQUIPOS = [
               },
               {
                 rival: "Granbul",
-                pasos: ["[meloetta:VOZARRÓN] + [heatran:ATAQUE ESPECIAL X]", "[meloetta:VOZARRÓN] + [heatran:INCINERAR]"]
+                pasos: ["[meloetta:VOZARRÓN] + [heatran:ATAQUE ESPECIAL X]", "[meloetta:VOZARRÓN] + [heatran:CALCINACIÓN]"]
               },
               {
                 rival: "Poliwrath",
@@ -667,7 +668,7 @@ const EQUIPOS = [
             lider: "Débora",
             tipo: "DRAGÓN",
             leads: ["weezing", "blastoise"],
-            aviso: "DESPUES DE ESTE GYM CURAR. VIAJA A SINNOH",
+            aviso: "DESPUES DE ESTE GYM CURAR Y VIAJAR A SINNOH",
             variantes: [
               {
                 rival: "Cualquier inicial",
@@ -766,7 +767,7 @@ const EQUIPOS = [
               },
               {
                 rival: "Ninetales",
-                pasos: ["[meloetta:VOZARRÓN] + [heatran:INCINERAR]", "CAMBIA A [weezing:WEEZING] + [heatran:INCINERAR]", "[weezing:BUENA BAZA] + [heatran:INCINERAR]"]
+                pasos: ["[meloetta:VOZARRÓN] + [heatran:CALCINACIÓN]", "CAMBIA A [weezing:WEEZING] + [heatran:CALCINACIÓN]", "[weezing:BUENA BAZA] + [heatran:CALCINACIÓN]"]
               }
             ]
           },
@@ -806,7 +807,7 @@ const EQUIPOS = [
             variantes: [
               {
                 rival: "Cualquier inicial",
-                pasos: ["[weezing:EXPLOCIÓN] + [typhlosion:DIA SOLEADO]", "[heatran:INCINERAR] + [meloetta:VOZARRÓN]"]
+                pasos: ["[weezing:EXPLOCIÓN] + [typhlosion:DIA SOLEADO]", "[heatran:CALCINACIÓN] + [meloetta:VOZARRÓN]"]
               },
               {
                 rival: "Ludicolo",
@@ -814,11 +815,11 @@ const EQUIPOS = [
               },
               {
                 rival: "Sharpedo + Gyarados",
-                pasos: ["[weezing:EXPLOSIÓN] + [typhlosion:INCINERAR]", "[heatran:ESTALLIDO] + [meloetta:VOZARRÓN]"]
+                pasos: ["[weezing:EXPLOSIÓN] + [typhlosion:CALCINACIÓN]", "[heatran:ESTALLIDO] + [meloetta:VOZARRÓN]"]
               },
               {
                 rival: "Sharpedo + Mantine",
-                pasos: ["[weezing:EXPLOSIÓN] + [typhlosion:INCINERAR]", "[heatran:ATAQUE ESPECIAL X] + [meloetta:VOZARRÓN]", "[heatran:ESTALLIDO] + [meloetta:VOZARRÓN]"]
+                pasos: ["[weezing:EXPLOSIÓN] + [typhlosion:CALCINACIÓN]", "[heatran:ATAQUE ESPECIAL X] + [meloetta:VOZARRÓN]", "[heatran:ESTALLIDO] + [meloetta:VOZARRÓN]"]
               },
             ]
           },
