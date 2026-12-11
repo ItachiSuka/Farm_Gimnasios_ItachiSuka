@@ -402,7 +402,7 @@ const EQUIPOS = [
             lider: "Sabrina",
             tipo: "PSÍQUICO",
             leads: ["weezing", "typhlosion"],
-            aviso: "",
+            aviso: "CURAR DESPUES DE ESTE GIMNASIO",
             variantes: [
               {
                 rival: "Slowking/Lapras (4T)",
@@ -532,6 +532,296 @@ const EQUIPOS = [
               }
             ]
           }
+        ]
+      },
+      {
+        nombre: "JOHTO",
+        rango: "24–29",
+        avisoRegion: "",
+        gimnasios: [
+          {
+            numero: 24,
+            ciudad: "Ciudad Olivo",
+            lider: "Yasmina",
+            tipo: "ACERO",
+            leads: ["weezing", "typhlosion"],
+            aviso: "",
+            variantes: [
+               {
+                rival: "Cualquier inicial",
+                pasos: ["[weezing:BUENA BAZA] + [typhlosion:ESTALLIDO]"]
+              },
+              {
+                rival: "Metagross",
+                pasos: ["[weezing:ATAQUE ESPECIAL X] + [typhlosion:ESTALLIDO]", "[weezing:BUENA BAZA] + [typhlosion:ESTALLIDO]"]
+              },
+              {
+                rival: "Klinklang",
+                pasos: ["[weezing:BUENA BAZA] + [typhlosion:ESTALLIDO]", "SI APARECE (BLASTOIDE + TOGEKISS): [weezing:ATAQUE ESPECIAL X] + [typhlosion:ESTALLIDO]"]
+              }
+            ] 
+          },
+          {
+            numero: 25,
+            ciudad: "Ciudad Trigal",
+            lider: "Blanca",
+            tipo: "NORMAL",
+            leads: ["meloetta", "typhlosion"],
+            aviso: "DESPUES DE ESTE GIMNASIO CURAR LOS PP DE TYPHLOSION (ESTALLIDO)",
+            variantes: [
+               {
+                rival: "Dodrio",
+                pasos: ["[meloetta:VOZARRÓN] + [typhlosion:ESTALLIDO]"]
+              },
+              {
+                rival: "Tauros",
+                pasos: ["[meloetta:VOZARRÓN] + [typhlosion:INCINERAR]"]
+              },
+              {
+                rival: "Ambipom",
+                pasos: ["[meloetta:IDA Y VUELTA] A AMBIPOM + [typhlosion:HUMAREDA]", "[heatran:HUMAREDA] + [typhlosion:HUMAREDA]"]
+              },
+              {
+                rival: "Cinccino",
+                pasos: ["[meloetta:IDA Y VUELTA] A EXCADRILL + [typhlosion:ESTALLIDO]", "[weezing:BUENA BAZA] PRIORIZA A BIBAREL/BLISSEY + [typhlosion:ESTALLIDO]"]
+              },
+              {
+                rival: "Ursaring",
+                pasos: ["CAMBIA A [weezing:WEEZING] + [typhlosion:ESTALLIDO]", "[weezing:BUENA BAZA] + [typhlosion:ESTALLIDO]"]
+              },
+            ] 
+          },
+          {
+            numero: 26,
+            ciudad: "Ciudad Azalea",
+            lider: "Antón",
+            tipo: "BICHO",
+            leads: ["meloetta", "heatran"],
+            aviso: "Luego de terminar el gimnasio cambiar de canal o cerrar sesión",
+            variantes: [
+              {
+                rival: "Ledian/Scyther",
+                pasos: ["CAMBIA A [typhlosion:TYPHLOSION] + [heatran:HUMAREDA]", "[typhlosion:HUMAREDA] + [heatran:HUMAREDA]"]
+              },
+              {
+                rival: "Scizor + Forretress // Butterfree",
+                pasos: ["[meloetta:IDA Y VUELTA] + [heatran:HUMAREDA]", "[typhlosion:HUMAREDA] + [heatran:HUMAREDA]"]
+              },
+              {
+                rival: "Beedrill",
+                pasos: ["[meloetta:IDA Y VUELTA] + [heatran:ESTALLIDO]", "[weezing:ATAQUE ESPECIAL X] + [heatran:ESTALLIDO]"]
+              },
+            ]
+          },
+          {
+            numero: 27,
+            ciudad: "Ciudad Orquidea (TESTEANDO)",
+            lider: "Aníbal",
+            tipo: "LUCHA",
+            leads: ["meloetta", "heatran"],
+            aviso: "",
+            variantes: [
+              {
+                rival: "Hitmonchan/Machamp",
+                pasos: ["[meloetta:ATAQUE ESPECIAL X] + [heatran:ESTALLIDO]", "[meloetta:VOZARRÓN] + [heatran:ESTALLIDO]"]
+              },
+              {
+                rival: "Breloom",
+                pasos: ["[meloetta:PSÍQUICO] A CONKELDURR/POLIWRATH + [heatran:ESTALLIDO]"]
+              },
+              {
+                rival: "Granbul",
+                pasos: ["[meloetta:VOZARRÓN] + [heatran:ATAQUE ESPECIAL X]", "[meloetta:VOZARRÓN] + [heatran:INCINERAR]"]
+              },
+              {
+                rival: "Poliwrath",
+                pasos: ["[meloetta:PSÍQUICO] A POLIWRATH + [heatran:ESTALLIDO]", "[meloetta:ATAQUE ESPECIAL X] + [heatran:ESTALLIDO]"]
+              }
+            ]
+          },
+          {
+            numero: 28,
+            ciudad: "Ciudad Malva",
+            lider: "Pegaso",
+            tipo: "VOLADOR",
+            leads: ["vanilluxe", "blastoise"],
+            aviso: "",
+            variantes: [
+              {
+                rival: "Cualquier inicial",
+                pasos: ["[vanilluxe:VENTISCA] + [blastoise:SALPICAR]"]
+              },
+              {
+                rival: "Peliper",
+                pasos: ["[vanilluxe:RAYO HIELO] A PELIPER + [blastoise:SALPICAR]", "[meloetta:MELOETTA] + [blastoise:SALPICAR]"]
+              },
+              {
+                rival: "Pidgeot",
+                pasos: ["[vanilluxe:VENTISCA] + [blastoise:VELOCIDAD X]", "[vanilluxe:VENTISCA] + [blastoise:SALPICAR]"]
+              },
+            ]
+          },
+          {
+            numero: 29,
+            ciudad: "Ciudad Endrino",
+            lider: "Débora",
+            tipo: "DRAGÓN",
+            leads: ["weezing", "blastoise"],
+            aviso: "DESPUES DE ESTE GYM CURAR. VIAJA A SINNOH",
+            variantes: [
+              {
+                rival: "Cualquier inicial",
+                pasos: ["[weezing:EXPLOSIÓN] + [blastoise:REFUERZO]", "[vanilluxe:VENTISCA] + [meloetta:VOZARRÓN]"]
+              },
+              {
+                rival: "Blastoise",
+                pasos: ["[weezing:EXPLOSIÓN] + [blastoise:SORPRESA] A BLASTOISE", "[vanilluxe:VENTISCA] + [meloetta:VOZARRÓN]"]
+              }
+            ]
+          },
+        ]
+      },
+      {
+        nombre: "SINNOH",
+        rango: "30–36",
+        avisoRegion: "",
+        gimnasios: [
+          {
+            numero: 30,
+            ciudad: "Ciudad Pirita",
+            lider: "Roco",
+            tipo: "ROCA",
+            leads: ["weezing", "blastoise"],
+            aviso: "",
+            variantes: [
+               {
+                rival: "Cualquier inicial",
+                pasos: ["[weezing:BUENA BAZA] + [blastoise:SALPICAR]"]
+              },
+              {
+                rival: "Tyranitar + Excadrill",
+                pasos: ["[weezing:ATAQUE ESPECIAL X] + [blastoise:SALPICAR]", "[weezing:BUENA BAZA] + [blastoise:SALPICAR]"]
+              },
+              {
+                rival: "Probopass",
+                pasos: ["CAMBIA A [vanilluxe:VANILLUXE] + [blastoise:SALPICAR]", "[vanilluxe:VENTISCA] + [blastoise:SALPICAR]"]
+              }
+            ] 
+          },
+          {
+            numero: 31,
+            ciudad: "Ciudad Rocavelo",
+            lider: "Brega",
+            tipo: "LUCHA",
+            leads: ["blastoise", "typhlosion"],
+            aviso: "Luego de terminar el gimnasio cambiar de canal o cerrar sesión",
+            variantes: [
+               {
+                rival: "Cualquier inicial",
+                pasos: ["[blastoise:REFUERZO] + [typhlosion:ESTALLIDO]"]
+              },
+              {
+                rival: "Mienshao",
+                pasos: ["[blastoise:BURBUJA] + [typhlosion:ESTALLIDO]"]
+              },
+              {
+                rival: "Breloom",
+                pasos: ["[blastoise:ATAQUE ESPECIAL X] + [typhlosion:ESTALLIDO]", "[blastoise:REFUERZO] + [typhlosion:ESTALLIDO]"]
+              }
+            ] 
+          },
+          {
+            numero: 32,
+            ciudad: "Ciudad Marina",
+            lider: "Lectro",
+            tipo: "ELÉCTRICO",
+            leads: ["meloetta", "blastoise"],
+            aviso: "",
+            variantes: [
+              {
+                rival: "Cualquier inicial",
+                pasos: ["[meloetta:VOZARRÓN] + [blastoise:SALPICAR]"]
+              },
+              {
+                rival: "Lanturn",
+                pasos: ["[meloetta:VOZARRÓN] + [blastoise:ATAQUE ESPECIAL X]", "[meloetta:VOZARRÓN] + [blastoise:SALPICAR]"]
+              }
+            ]
+          },
+          {
+            numero: 33,
+            ciudad: "Ciudad Vetusta",
+            lider: "Gardenia",
+            tipo: "PLANTA",
+            leads: ["meloetta", "heatran"],
+            aviso: "",
+            variantes: [
+              {
+                rival: "Leavanny/Whimsicott/Rotom",
+                pasos: ["[meloetta:IDA Y VUELTA] + [heatran:HUMAREDA]", "[typhlosion:HUMAREDA] + [heatran:HUMAREDA]"]
+              },
+              {
+                rival: "Rose",
+                pasos: ["[meloetta:VOZARRÓN] + [heatran:ESTALLIDO]"]
+              },
+              {
+                rival: "Ninetales",
+                pasos: ["[meloetta:VOZARRÓN] + [heatran:INCINERAR]", "CAMBIA A [weezing:WEEZING] + [heatran:INCINERAR]", "[weezing:BUENA BAZA] + [heatran:INCINERAR]"]
+              }
+            ]
+          },
+          {
+            numero: 34,
+            ciudad: "Ciudad Corazón (OPCIONAL)",
+            lider: "Fantina",
+            tipo: "FANTASMA",
+            leads: ["typhlosion", "heatran"],
+            aviso: "CURAR DESPUES DE ESTE GIMNASIO",
+            variantes: [
+              {
+                rival: "Misdreavus",
+                pasos: ["[typhlosion:HUMAREDA] + [heatran:HUMAREDA]"]
+              },
+              {
+                rival: "Marowak/Haunter",
+                pasos: ["[typhlosion:HUMAREDA] + [heatran:ESTALLIDO]"]
+              },
+              {
+                rival: "Mismagius",
+                pasos: ["[typhlosion:HUMAREDA] + [heatran:ESTALLIDO]", "CAMBIA A [weezing:WEEZING] + [heatran:ESTALLIDO]", "[weezing:BUENA BAZA] + [heatran:ESTALLIDO]"]
+              },
+              {
+                rival: "Gengar",
+                pasos: ["[heatran:HUMAREDA] + [typhlosion:HUMAREDA] (MIRAR CUERPO MALDITO)", "(SE ACTIVA CUERPO MALDITO): CAMBIA A [blastoise:BLASTOISE] + [typhlosion:COMBATE], LUEGO ENTRA [blastoise:SALPICAR] + [heatran:ESTALLIDO]",  "(NO SE ACTIVA CUERPO MALDITO): CAMBIA A [weezing:WEEZING] + [typhlosion:HUMAREDA], LUEGO USAR [weezing:BUENA BAZA] + [typhlosion:HUMAREDA]"]
+              },
+            ]
+          },
+          {
+            numero: 35,
+            ciudad: "Ciudad Pradera",
+            lider: "Mananti",
+            tipo: "AGUA",
+            leads: ["weezing", "typhlosion"],
+            aviso: "LUEGO DE ESTE GIMNASIO, PONER EL PAÑUELO ELEGIDO A HEATRAN PARA LA PROXIMA SESIÓN DE FARMEO",
+            variantes: [
+              {
+                rival: "Cualquier inicial",
+                pasos: ["[weezing:EXPLOCIÓN] + [typhlosion:DIA SOLEADO]", "[heatran:INCINERAR] + [meloetta:VOZARRÓN]"]
+              },
+              {
+                rival: "Ludicolo",
+                pasos: ["[weezing:EXPLOCIÓN] + [typhlosion:DIA SOLEADO]", "[heatran:ESTALLIDO] + [meloetta:VOZARRÓN]"]
+              },
+              {
+                rival: "Sharpedo + Gyarados",
+                pasos: ["[weezing:EXPLOSIÓN] + [typhlosion:INCINERAR]", "[heatran:ESTALLIDO] + [meloetta:VOZARRÓN]"]
+              },
+              {
+                rival: "Sharpedo + Mantine",
+                pasos: ["[weezing:EXPLOSIÓN] + [typhlosion:INCINERAR]", "[heatran:ATAQUE ESPECIAL X] + [meloetta:VOZARRÓN]", "[heatran:ESTALLIDO] + [meloetta:VOZARRÓN]"]
+              },
+            ]
+          },
         ]
       }
     ]
